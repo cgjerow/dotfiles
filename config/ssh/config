@@ -1,1 +1,6 @@
 Include ~/.ssh/config.local
+
+Host github.com
+  User git
+  IdentityFile ~/.ssh/id_personal
+  IdentitiesOnly yes
