@@ -11,8 +11,8 @@ vim.opt.autoread = true
 local timer = vim.uv.new_timer()
 
 timer:start(
-  0,      -- start immediately
-  500,    -- check every 500ms
+  0,   -- start immediately
+  500, -- check every 500ms
   vim.schedule_wrap(function()
     if vim.fn.mode() == "n" then
       vim.cmd("silent! checktime")
@@ -169,7 +169,6 @@ require('lazy').setup {
   {                   -- Fuzzy Finder (files, lsp, etc)
     'nvim-telescope/telescope.nvim',
     event = 'VimEnter',
-    branch = '0.1.x',
     dependencies = {
       'nvim-lua/plenary.nvim',
       { 'nvim-telescope/telescope-ui-select.nvim' },
@@ -485,36 +484,36 @@ require('lazy').setup {
     build = ':TSUpdate',
     lazy = false,
     config = function()
-        require('nvim-treesitter').install({
-            'kotlin',
-            'python',
-            'bash',
-            'c',
-            'diff',
-            'html',
-            'lua',
-            'luadoc',
-            'markdown',
-            'markdown_inline',
-            'query',
-            'vim',
-            'vimdoc',
-            'java',
-            'javascript',
-            'typescript',
-            'tsx',
-            'json',
-        })
+      require('nvim-treesitter').install({
+        'kotlin',
+        'python',
+        'bash',
+        'c',
+        'diff',
+        'html',
+        'lua',
+        'luadoc',
+        'markdown',
+        'markdown_inline',
+        'query',
+        'vim',
+        'vimdoc',
+        'java',
+        'javascript',
+        'typescript',
+        'tsx',
+        'json',
+      })
 
-        vim.api.nvim_create_autocmd('FileType', {
-            callback = function()
-                if vim.bo.filetype ~= '' then
-                    pcall(vim.treesitter.start)
-                end
-            end,
-        })
+      vim.api.nvim_create_autocmd('FileType', {
+        callback = function()
+          if vim.bo.filetype ~= '' then
+            pcall(vim.treesitter.start)
+          end
+        end,
+      })
     end,
-}
+  }
 }
 
 vim.cmd [[
