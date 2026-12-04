@@ -480,40 +480,41 @@ require('lazy').setup {
       end
     end,
   },
-  { -- Highlight, edit, and navigate code
+  {
     'nvim-treesitter/nvim-treesitter',
     build = ':TSUpdate',
-    main = 'nvim-treesitter.configs', -- Sets main module to use for opts
-    -- Configure Treesitter See `:help nvim-treesitter`
-    opts = {
-      ensure_installed = {
-        'kotlin',
-        'python',
-        'bash',
-        'c',
-        'diff',
-        'html',
-        'lua',
-        'luadoc',
-        'markdown',
-        'markdown_inline',
-        'query',
-        'vim',
-        'vimdoc',
-        'java',
-        'javascript',
-        'typescript',
-        'tsx',  -- for .tsx (TypeScript React) files
-        'json', -- if you're working with JSON often},
-      },
-      -- Autoinstall languages that are not installed
-      auto_install = true,
-      highlight = {
-        enable = true,
-      },
-      indent = { enable = false },
-    },
-  },
+    lazy = false,
+    config = function()
+        require('nvim-treesitter').install({
+            'kotlin',
+            'python',
+            'bash',
+            'c',
+            'diff',
+            'html',
+            'lua',
+            'luadoc',
+            'markdown',
+            'markdown_inline',
+            'query',
+            'vim',
+            'vimdoc',
+            'java',
+            'javascript',
+            'typescript',
+            'tsx',
+            'json',
+        })
+
+        vim.api.nvim_create_autocmd('FileType', {
+            callback = function()
+                if vim.bo.filetype ~= '' then
+                    pcall(vim.treesitter.start)
+                end
+            end,
+        })
+    end,
+}
 }
 
 vim.cmd [[

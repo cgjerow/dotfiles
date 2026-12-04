@@ -51,7 +51,7 @@ for tap in chrokh/tap; do
 done
 
 # Core packages
-for package in node nvm tmux fzf bat tlrc luajit luarocks neovim gh htop zsh-autosuggestions ripgrep stylua zoxide entr docker mkvtoolnix jq; do
+for package in node nvm tmux fzf bat tlrc luajit luarocks neovim tree-sitter-cli gh htop zsh-autosuggestions ripgrep stylua zoxide entr docker mkvtoolnix jq; do
     brew-upstall "$package"
 done
 
